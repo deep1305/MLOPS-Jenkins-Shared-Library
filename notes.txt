@@ -1,0 +1,11 @@
+In the build phase only docker image  and in the dockerhub where we have to push will get changed in 2 different projects
+
+deploy code may be different for 2 projects.
+
+In a folder, we will cretae groovy files which will contain all the steps of jenkins pipeline.
+We will create checkout.groovy which will only take what is changed which is github repo and for build_and_push.groovy it will be docker image, and repo.
+For different project, we will call this 2 functions.
+The folder that we have created is jenkins shared library.
+
+Install kubectl in jenkins is a best way and production grade instead of installing it every time new changes or image is pushed.
+
