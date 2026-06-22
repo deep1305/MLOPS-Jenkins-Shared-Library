@@ -1,25 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width , initial-scale=1.0">
-        <link rel="stylesheet" href="static/style.css">
-        <title>Smart Manufacturing Machines Efficiency Prediction</title> 
-    </head>
+<html lang="en" data-theme="light">
 
-    <body>
-        <h1>Smart Manufacturing Machines Efficiency Prediction</h1>
-        <form method="post">
-            {% for feature in features %}
-                <label for="{{ feature }}"> {{ feature }} :</label>
-                <input type="text" name="{{ feature }}" required><br>
-            {% endfor %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Manufacturing Machine Efficiency Prediction</title>
 
-            <button type="submit">PREDICT</button>
-        </form>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-        {% if prediction %}
-            <h2>Prediction : {{ prediction }}</h2>
-        {% endif %}
-    </body>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div>
+                <p class="eyebrow">AI Manufacturing Suite</p>
+                <h2>Efficiency Predictor</h2>
+            </div>
+        </div>
+
+        <button class="theme-toggle" type="button" aria-label="Switch theme" id="themeToggle">
+            <span class="theme-toggle-icon">🌙</span>
+            <span class="theme-toggle-text">Dark mode</span>
+        </button>
+    </header>
+
+    <main class="page" id="main-content">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="hero-badge">Predictive Intelligence</p>
+                <h1>Smart Manufacturing Machine Efficiency Prediction</h1>
+                <p class="hero-text">
+                    Enter your machine parameters to generate an efficiency prediction in a clean, production-style
+                    interface built for clarity and confidence.
+                </p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <p class="section-kicker">Input Parameters</p>
+                    <h3>Machine Data Form</h3>
+                </div>
+                <p class="panel-note">Fill every field carefully for the best result.</p>
+            </div>
+
+            <form method="post" class="prediction-form">
+                <div class="form-grid">
+                    {% for feature in features %}
+                    <div class="input-group">
+                        <label for="{{ feature }}">{{ feature }}</label>
+                        <input type="text" id="{{ feature }}" name="{{ feature }}" placeholder="Enter {{ feature }}"
+                            required>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="predict-btn">
+                    <span>Predict Efficiency</span>
+                </button>
+            </form>
+
+            {% if prediction %}
+            <section class="result-card" aria-live="polite">
+                <div class="result-icon">✓</div>
+                <div class="result-content">
+                    <p class="result-label">Prediction Result</p>
+                    <h2>{{ prediction }}</h2>
+                    <p class="result-subtext">Generated from the submitted manufacturing input values.</p>
+                </div>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById("themeToggle");
+            const icon = toggle.querySelector(".theme-toggle-icon");
+            const text = toggle.querySelector(".theme-toggle-text");
+
+            let currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            root.setAttribute("data-theme", currentTheme);
+            updateToggle(currentTheme);
+
+            toggle.addEventListener("click", function () {
+                currentTheme = currentTheme === "dark" ? "light" : "dark";
+                root.setAttribute("data-theme", currentTheme);
+                updateToggle(currentTheme);
+            });
+
+            function updateToggle(theme) {
+                if (theme === "dark") {
+                    icon.textContent = "☀️";
+                    text.textContent = "Light mode";
+                } else {
+                    icon.textContent = "🌙";
+                    text.textContent = "Dark mode";
+                }
+            }
+        })();
+    </script>
+</body>
+
 </html>
